@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loan Calculator — work out your monthly payment, total interest and payoff date for any loan. Everything runs in your browser.">
+  <title>Loan Calculator — Know your monthly payment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">💰 Loans · No account needed</span>
+      <h1>Loan <span>Calculator</span></h1>
+      <p>Enter a loan amount, interest rate and term to see your monthly payment, total interest and payoff date — instantly, privately, on your device. <br><em>Tính tiền trả góp hàng tháng, tổng tiền lãi và ngày trả xong — nhập số là có kết quả ngay.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statCalcs">0</b><span>calculations done</span></div>
+        <div class="stat"><b id="statLast">—</b><span>last monthly payment</span></div>
+        <div class="stat"><b id="statInterest">—</b><span>last total interest</span></div>
+        <div class="stat"><b id="statTerm">—</b><span>last term</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Your loan</h2>
+        <div class="measure-grid">
+          <div class="field">
+            <label for="amountInput">Loan amount (₫)</label>
+            <input type="number" id="amountInput" value="300000000" min="1000000" max="10000000000" step="1000000" inputmode="numeric">
+            <div class="chips" id="amountChips">
+              <button type="button" data-amount="100000000">100M</button>
+              <button type="button" data-amount="300000000">300M</button>
+              <button type="button" data-amount="500000000">500M</button>
+              <button type="button" data-amount="1000000000">1B</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rateInput">Annual interest rate (%)</label>
+            <input type="number" id="rateInput" value="10" min="0" max="50" step="0.1" inputmode="decimal">
+            <div class="chips" id="rateChips">
+              <button type="button" data-rate="6">6%</button>
+              <button type="button" data-rate="8">8%</button>
+              <button type="button" data-rate="10">10%</button>
+              <button type="button" data-rate="12">12%</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="termInput">Term (months)</label>
+            <input type="number" id="termInput" value="24" min="1" max="360" step="1" inputmode="numeric">
+            <div class="chips" id="termChips">
+              <button type="button" data-term="12">12 mo</button>
+              <button type="button" data-term="24">24 mo</button>
+              <button type="button" data-term="36">36 mo</button>
+              <button type="button" data-term="60">60 mo</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Term in years</label>
+            <div class="years-box" id="yearsNote">2 years</div>
+            <p class="muted" id="payoffNote">Payoff date: —</p>
+          </div>
+        </div>
+
+        <div class="result-row">
+          <div>
+            <div class="result" id="monthlyValue" aria-live="polite">—</div>
+            <p class="category" id="monthlyLabel">per month</p>
+            <p class="muted" id="totalNote"></p>
+            <p class="muted" id="interestNote"></p>
+          </div>
+          <button class="btn primary small" id="copyBtn" type="button" disabled>📋 Copy</button>
+        </div>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-bar">
+            <span class="gauge-seg principal" id="principalSeg"></span><span class="gauge-seg interest" id="interestSeg"></span>
+          </div>
+          <div class="gauge-labels"><span id="principalLabel">Principal —</span><span id="interestLabel">Interest —</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Quick examples</h2>
+        <p class="muted">Tap one to load it into the calculator.</p>
+        <div class="presets" id="presetList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Recent calculations</h2>
+        <ul class="history" id="historyList">
+          <li class="muted">Nothing calculated yet — your last 5 calculations will show up here.</li>
+        </ul>
+        <button class="btn small" id="clearHistoryBtn" type="button">Clear history</button>
+      </section>
+
+      <section class="card">
+        <h2>Good to know</h2>
+        <ul class="tips">
+          <li>Monthly payment = P × r ÷ (1 − (1 + r)<sup>−n</sup>), where P is the loan amount, r is the monthly rate (annual rate ÷ 12) and n is the number of months. With a 0% rate it is simply P ÷ n.</li>
+          <li>A longer term lowers the monthly payment but raises the total interest — compare the total, not just the monthly figure.</li>
+          <li>Bank rates, fees and early-repayment rules vary, so use this as an estimate before you sign anything — it is not financial advice.</li>
+          <li>Everything is calculated on your device — no network, no account, nothing leaves your browser.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>All calculations run locally in this browser — nothing is uploaded, saved, or sent anywhere. No account, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
